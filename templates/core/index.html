@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interactive Resume</title>
+    <!-- HTMX for interactivity without JS -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero Section -->
+    <header class="hero glass">
+        <h1>Hello, I am Aditya Yadav</h1>
+        <p>I am a CS student (2026) with internship experience in backend and full-stack development, focused on AI-driven applications. I build scalable, production-ready systems using Python, Django, TypeScript, and LLM technologies like RAG and function calling.</p>
+        <p style="margin-top: 1rem; color: var(--accent-color); font-weight: 600;">Chat with my AI assistant below to learn more about my qualifications!</p>
+    </header>
+
+    <!-- Skills Section -->
+    <section>
+        <h2>Technical Skills</h2>
+        <div class="grid grid-3">
+            {% for skill in skills %}
+            <div class="card glass">
+                <h3>{{ skill.name }}</h3>
+                <div class="meta">{{ skill.category }}</div>
+                <div class="skill-bar">
+                    <!-- The style sets the width so it animates on load -->
+                    <div class="skill-fill" style="width: {{ skill.proficiency }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    {% if experience %}
+    <section>
+        <h2>Experience</h2>
+        <div class="grid grid-2">
+            {% for exp in experience %}
+            <div class="card glass">
+                <h3>{{ exp.role }}</h3>
+                <div class="meta">{{ exp.company }} | {{ exp.start_date|date:"M Y" }} - {% if exp.end_date %}{{ exp.end_date|date:"M Y" }}{% else %}Present{% endif %}</div>
+                <p>{{ exp.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Projects Section -->
+    <section>
+        <h2>Projects</h2>
+        <div class="grid grid-2">
+            {% for project in projects %}
+            <div class="card glass">
+                <h3>{{ project.title }}</h3>
+                <div class="meta">Tech: {{ project.technologies }}</div>
+                <p>{{ project.description }}</p>
+                {% if project.link and project.link != "#" %}
+                <a href="{{ project.link }}" target="_blank" class="btn-link">View Project &rarr;</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    {% if education %}
+    <section>
+        <h2>Education</h2>
+        <div class="grid grid-2">
+            {% for ed in education %}
+            <div class="card glass">
+                <h3>{{ ed.degree }}</h3>
+                <div class="meta">{{ ed.institution }} | {{ ed.start_date|date:"Y" }} - {% if ed.end_date %}{{ ed.end_date|date:"Y" }}{% else %}Present{% endif %}</div>
+                <p>{{ ed.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Achievements Section -->
+    {% if achievements %}
+    <section>
+        <h2>Achievements & Awards</h2>
+        <div class="grid grid-2">
+            {% for ach in achievements %}
+            <div class="card glass">
+                <h3>{{ ach.title }}</h3>
+                {% if ach.description %}
+                <p>{{ ach.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+<!-- Floating AI Chat Widget -->
+<div class="chat-widget glass">
+    <div class="chat-header">
+        <div>Chat with <span>My Resume</span></div>
+        <div class="htmx-indicator">Thinking...</div>
+    </div>
+    
+    <div class="chat-messages" id="chat-window">
+        <div class="message ai-message">
+            Hi! I'm the AI assistant for this candidate. Ask me anything about their skills, experience, or projects!
+        </div>
+    </div>
+    
+    <!-- HTMX Form -->
+    <!-- hx-post sends the POST request to the chat API -->
+    <!-- hx-target specifies where to put the response -->
+    <!-- hx-swap="beforeend" appends the new messages to the bottom of the chat -->
+    <!-- hx-on::after-request clears the input field -->
+    <form class="chat-input" 
+          hx-post="{% url 'chat_agent' %}" 
+          hx-target="#chat-window" 
+          hx-swap="beforeend"
+          hx-indicator=".htmx-indicator"
+          hx-on::after-request="this.reset()">
+        {% csrf_token %}
+        <input type="text" name="question" placeholder="e.g. What AI projects have you built?" required autocomplete="off">
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+</body>
+</html>
