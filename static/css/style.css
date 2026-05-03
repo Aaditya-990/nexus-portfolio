@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
 
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
 :root {
     --bg-base: #F7F6F2;
     --bg-card: #FFFFFF;
@@ -578,6 +590,193 @@ section h2 {
     100% { opacity: 1; transform: translateY(0); }
 }
 
+/* --- Tech Tags --- */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0.75rem 0 1rem;
+}
+
+.tech-tag {
+    padding: 4px 12px;
+    background: var(--accent-green-pale);
+    color: var(--accent-green);
+    border: 1px solid rgba(74,124,89,0.2);
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* --- Card Icon --- */
+.card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+/* --- Skill Header --- */
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.skill-pct {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+/* --- Hero Secondary CTA --- */
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: transparent;
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.hero-cta-secondary:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    transform: translateY(-3px);
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--text-main);
+    color: rgba(255,255,255,0.6);
+    padding: 2.5rem 2rem;
+    margin-top: 2rem;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-brand {
+    font-weight: 800;
+    font-size: 1rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-dot {
+    width: 10px;
+    height: 10px;
+    background: #86efac;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover { color: white; }
+
+.footer-copy {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.3);
+}
+
+/* --- Chat Minimize Button --- */
+.chat-minimize {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+    padding-bottom: 4px;
+}
+
+.chat-minimize:hover { background: rgba(255,255,255,0.3); }
+
+/* --- Chat Bubble (minimized state) --- */
+.chat-bubble {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 60px;
+    height: 60px;
+    background: var(--text-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    animation: widgetFloat 8s ease-in-out infinite;
+}
+
+.chat-bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+.chat-bubble-label {
+    position: absolute;
+    right: 70px;
+    background: var(--text-main);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.chat-bubble:hover .chat-bubble-label { opacity: 1; }
+
 /* --- Responsive --- */
 @media (max-width: 768px) {
     .hero h1 { font-size: 3rem; }
@@ -585,10 +784,12 @@ section h2 {
     .grid-3 { grid-template-columns: 1fr; }
     .stats-bar { grid-template-columns: 1fr; }
     .navbar-links { display: none; }
+    .footer-inner { flex-direction: column; text-align: center; }
     .chat-widget {
         width: calc(100% - 32px);
         right: 16px;
         bottom: 16px;
         height: 420px;
     }
+    .chat-bubble { right: 16px; bottom: 16px; }
 }
